@@ -375,12 +375,6 @@ html:has(dialog[open]) {
   color: var(--ink-2);
 }
 
-.booking-social-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
 .booking-note {
   margin-top: 24px;
   font-size: 0.78rem;
@@ -585,7 +579,7 @@ html:has(dialog[open]) {
 }
 
 /* ==========================================================================
-   Dedicated Legal / Payment Pages (offer.html, payment.html, privacy.html)
+   Dedicated Legal / Payment Pages (offer.html, payment.html)
    ========================================================================== */
 .legal-main {
   padding-top: clamp(96px, 10vw, 128px);
@@ -779,10 +773,6 @@ dialog.pm-lightbox::backdrop {
 }
 
 @media (max-width: 520px) {
-  .booking-social-actions {
-    grid-template-columns: 1fr;
-  }
-
   .payment-logos-bar {
     gap: 12px 16px;
     padding: 12px 14px;

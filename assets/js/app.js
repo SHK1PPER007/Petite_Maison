@@ -1,6 +1,6 @@
 /**
  * Petite Maison (Брест) — Production Static Script
- * Centralized links/contacts (YCLIENTS, Instagram, Telegram, Phone, Email),
+ * Centralized links/contacts (YCLIENTS, Instagram, Phone, Email),
  * sticky header & mobile drawer, lazy video fallback, and Lightbox <dialog>.
  */
 
@@ -10,7 +10,6 @@
 const SITE_LINKS = {
   yclients: 'https://yclients.com/',
   instagram: 'https://www.instagram.com/petitemaison_studio?cnvx=bHRkNDQwYjE0aGQ2',
-  telegram: 'https://t.me/',
   phoneHref: 'tel:+375292099922',
   phoneText: '+375 (29) 209-99-22',
   emailHref: 'mailto:Petite.maison.fs@gmail.com',
