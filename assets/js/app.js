@@ -1,18 +1,20 @@
 /**
- * Petite Maison (Брест) — Static Script (shared across V1, V2, V3)
- * Centralized YCLIENTS/social links, mobile drawer, lazy video, Lightbox <dialog>,
- * plus V2 room switcher and V3 lookbook filter & rental estimator.
+ * Petite Maison (Брест) — Production Static Script
+ * Centralized links/contacts (YCLIENTS, Instagram, Telegram, Phone, Email),
+ * sticky header & mobile drawer, lazy video fallback, and Lightbox <dialog>.
  */
 
 'use strict';
 
-/* Укажите реальные ссылки студии один раз здесь — они обновятся во всех 3 версиях сайта */
+/* Обновите реальные контакты и ссылки студии здесь — они применятся по всему сайту */
 const SITE_LINKS = {
   yclients: 'https://yclients.com/',
-  instagram: 'https://instagram.com/',
+  instagram: 'https://www.instagram.com/petitemaison_studio?cnvx=bHRkNDQwYjE0aGQ2',
   telegram: 'https://t.me/',
-  phoneHref: 'tel:+375291234567',
-  phoneText: '+375 (29) 123-45-67'
+  phoneHref: 'tel:+375292099922',
+  phoneText: '+375 (29) 209-99-22',
+  emailHref: 'mailto:Petite.maison.fs@gmail.com',
+  emailText: 'Petite.maison.fs@gmail.com'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -20,9 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initVideoPlayer();
   initLightbox();
-  initRoomSwitcher();
-  initLookbookFilter();
-  initEstimator();
 });
 
 function applySiteLinks() {
@@ -32,6 +31,11 @@ function applySiteLinks() {
       el.href = SITE_LINKS.phoneHref;
       if (el.textContent.trim().startsWith('+')) {
         el.textContent = SITE_LINKS.phoneText;
+      }
+    } else if (key === 'email') {
+      el.href = SITE_LINKS.emailHref;
+      if (el.textContent.includes('@')) {
+        el.textContent = SITE_LINKS.emailText;
       }
     } else if (SITE_LINKS[key]) {
       el.href = SITE_LINKS[key];
@@ -169,108 +173,4 @@ function initLightbox() {
     imgEl.alt = '';
     if (captionEl) captionEl.textContent = '';
   });
-}
-
-/* V2: Interactive "Залы и свет" Zone Switcher */
-function initRoomSwitcher() {
-  const tabs = document.querySelectorAll('[data-room-tab]');
-  const panels = document.querySelectorAll('[data-room-panel]');
-  if (!tabs.length || !panels.length) return;
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.roomTab;
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      panels.forEach((panel) => {
-        panel.hidden = panel.dataset.roomPanel !== target;
-      });
-    });
-  });
-}
-
-/* V3: Interactive Lookbook Filter */
-function initLookbookFilter() {
-  const buttons = document.querySelectorAll('[data-filter-btn]');
-  const items = document.querySelectorAll('.lookbook-item[data-category]');
-  if (!buttons.length || !items.length) return;
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.filterBtn;
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      items.forEach((item) => {
-        item.hidden = filter !== 'all' && item.dataset.category !== filter;
-      });
-    });
-  });
-}
-
-/* V3: Interactive Rental Format & Hours Estimator */
-function initEstimator() {
-  const formatBtns = document.querySelectorAll('[data-est-format]');
-  const hourBtns = document.querySelectorAll('[data-est-hours]');
-  const outFormat = document.getElementById('estSummaryFormat');
-  const outPrice = document.getElementById('estSummaryPrice');
-  const outNote = document.getElementById('estSummaryNote');
-  const outIncluded = document.getElementById('estSummaryIncluded');
-  if (!formatBtns.length || !hourBtns.length) return;
-
-  const state = {
-    label: 'Фотосъёмка',
-    rate: 60,
-    hours: 2,
-    included: 'Естественный свет, камин, зеркало, балкон с цветами и гримёрная зона.'
-  };
-
-  function render() {
-    let total = state.rate * state.hours;
-    const hasDiscount = state.hours >= 4;
-    if (hasDiscount) total = Math.round(total * 0.95);
-    const hWord = state.hours === 1 ? 'час' : state.hours <= 4 ? 'часа' : 'часов';
-
-    if (outFormat) outFormat.textContent = `${state.label} · ${state.hours} ${hWord}`;
-    if (outPrice) outPrice.textContent = `от ${total} BYN`;
-    if (outNote) {
-      outNote.textContent = hasDiscount
-        ? 'С учётом скидки 5% на аренду от 4 часов. Точное время и оплата — в YCLIENTS.'
-        : 'Актуальные слоты, регистрация и онлайн-оплата — напрямую в YCLIENTS.';
-    }
-    if (outIncluded) outIncluded.textContent = state.included;
-  }
-
-  formatBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      formatBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      state.label = btn.dataset.estFormat || 'Фотосъёмка';
-      state.rate = parseFloat(btn.dataset.estRate || '60');
-      state.included = btn.dataset.estIncluded || state.included;
-      render();
-    });
-  });
-
-  hourBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      hourBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      state.hours = parseInt(btn.dataset.estHours || '2', 10);
-      render();
-    });
-  });
-
-  render();
 }
