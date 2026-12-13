@@ -6,12 +6,12 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://petitemaison.by/offer.html</loc>
+    <loc>https://petitemaison.by/offer</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://petitemaison.by/payment.html</loc>
+    <loc>https://petitemaison.by/payment</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.5</priority>
   </url>

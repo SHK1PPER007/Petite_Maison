@@ -3,13 +3,26 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
-# После выпуска SSL-сертификата на hoster.by можно раскомментировать редирект на https://petitemaison.by:
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} !=on [OR]
-#   RewriteCond %{HTTP_HOST} ^www\. [NC]
-#   RewriteRule ^ https://petitemaison.by%{REQUEST_URI} [R=301,L]
-# </IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Принудительный HTTPS и единый домен без www
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://petitemaison.by%{REQUEST_URI} [R=301,L]
+
+  # 2. Редирект с .html и лишнего слеша на чистый URL
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+(offer|payment)\.html[\s?] [NC]
+  RewriteRule ^(offer|payment)\.html$ /$1 [R=301,L]
+
+  RewriteRule ^(offer|payment)/$ /$1 [R=301,L]
+
+  # 3. Отдача HTML-страниц по чистому URL (/offer, /payment)
+  RewriteRule ^(offer|payment)$ $1.html [L]
+</IfModule>
 
 <IfModule mod_mime.c>
   AddType image/avif .avif
