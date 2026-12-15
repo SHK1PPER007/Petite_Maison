@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initVideoPlayer();
   initLightbox();
+  initOfferNotice();
 });
 
 function applySiteLinks() {
@@ -172,4 +173,29 @@ function initLightbox() {
     imgEl.alt = '';
     if (captionEl) captionEl.textContent = '';
   });
+}
+
+function initOfferNotice() {
+  const notice = document.getElementById('offerNotice');
+  if (!notice) return;
+
+  const storageKey = 'pm_offer_notice_ack';
+  try {
+    if (localStorage.getItem(storageKey) === '1') {
+      notice.hidden = true;
+      return;
+    }
+  } catch (_) {}
+
+  const dismiss = () => {
+    notice.hidden = true;
+    try {
+      localStorage.setItem(storageKey, '1');
+    } catch (_) {}
+  };
+
+  const acceptBtn = document.getElementById('offerNoticeAccept');
+  const closeBtn = document.getElementById('offerNoticeClose');
+  if (acceptBtn) acceptBtn.addEventListener('click', dismiss);
+  if (closeBtn) closeBtn.addEventListener('click', dismiss);
 }

@@ -402,6 +402,16 @@ html:has(dialog[open]) {
   line-height: 1.55;
 }
 
+.booking-note a {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.booking-note a:hover {
+  color: var(--burgundy-hover);
+}
+
 /* ==========================================================================
    Contacts & Direct Social Rows
    ========================================================================== */
@@ -835,6 +845,76 @@ dialog.pm-lightbox::backdrop {
 .lightbox-close:hover {
   background: var(--bg);
   color: var(--ink);
+}
+
+/* ==========================================================================
+   Non-Modal Offer Notice (bottom-left)
+   ========================================================================== */
+.offer-toast {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 95;
+  width: min(390px, calc(100vw - 104px));
+  background-color: #FFFFFF;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--burgundy);
+  border-radius: 4px;
+  padding: 16px 18px;
+  box-shadow: 0 12px 32px rgba(20, 16, 10, 0.12);
+}
+
+.offer-toast[hidden] {
+  display: none;
+}
+
+.offer-toast-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.offer-toast-close:hover {
+  background-color: var(--bg-warm);
+  color: var(--ink);
+}
+
+.offer-toast-kicker {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: 6px;
+  padding-right: 24px;
+}
+
+.offer-toast-text {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+
+.offer-toast-text a {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.offer-toast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* ==========================================================================

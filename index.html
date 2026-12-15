@@ -556,7 +556,7 @@
           </div>
 
           <p class="booking-note">
-            Запись и онлайн-оплата бронирования работают круглосуточно через YCLIENTS.
+            Запись и онлайн-оплата бронирования работают круглосуточно через YCLIENTS. Переходя к бронированию и оформляя запись, вы подтверждаете согласие с условиями <a href="/offer">Договора публичной оферты</a> и <a href="/payment">Способами оплаты и возврата</a>.
           </p>
         </div>
       </div>
@@ -698,6 +698,20 @@
       <div class="lightbox-caption" id="lightboxCaption"></div>
     </div>
   </dialog>
+
+  <!-- Non-Modal Offer Notice (bottom-left; leaves bottom-right clear for YCLIENTS widget) -->
+  <aside id="offerNotice" class="offer-toast" role="region" aria-labelledby="offerNoticeTitle">
+    <button type="button" class="offer-toast-close" id="offerNoticeClose" aria-label="Закрыть уведомление">&#x2715;</button>
+    <div class="offer-toast-kicker" id="offerNoticeTitle">Условия бронирования и оферта</div>
+    <p class="offer-toast-text">
+      Переходя к записи и оформляя аренду в YCLIENTS, вы соглашаетесь с условиями <a href="/offer">Договора публичной оферты</a> и <a href="/payment">Способами оплаты и возврата</a>.
+    </p>
+    <div class="offer-toast-actions">
+      <button type="button" class="btn-burgundy btn-sm" id="offerNoticeAccept">Принимаю</button>
+      <a href="/offer" class="btn-outline btn-sm">Читать оферту</a>
+    </div>
+  </aside>
+
   <script type="text/javascript" src="https://w2938950.yclients.ru/widgetJS" charset="UTF-8" defer></script>
 </body>
 </html>
