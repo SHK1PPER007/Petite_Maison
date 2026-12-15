@@ -893,10 +893,14 @@ dialog.pm-lightbox::backdrop {
   .offer-toast {
     left: 16px;
     right: 16px;
-    bottom: 16px;
+    bottom: 132px;
     width: auto;
     padding: 14px 16px;
   }
+}
+
+.yButtonBackground {
+  box-shadow: 0 0 0 1px rgba(250, 245, 240, 0.35), 0 10px 26px rgba(20, 16, 10, 0.22) !important;
 }
 
 /* Адаптив */
