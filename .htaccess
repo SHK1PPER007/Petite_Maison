@@ -55,7 +55,10 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(avif|webp|jpg|jpeg|svg|woff|woff2|css|js)$">
+  <FilesMatch "\.(avif|webp|jpg|jpeg|png|svg|woff|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
   </FilesMatch>
 </IfModule>

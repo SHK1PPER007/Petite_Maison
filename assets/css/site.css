@@ -917,8 +917,8 @@ dialog.pm-lightbox::backdrop {
   }
 
   .direction-row {
-    grid-template-columns: 44px 1fr;
-    gap: 10px 16px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px 14px;
   }
 
   .direction-body,
@@ -926,6 +926,7 @@ dialog.pm-lightbox::backdrop {
   .direction-action {
     grid-column: 2 / -1;
     align-items: flex-start;
+    min-width: 0;
   }
 
   .rate-tiers {
