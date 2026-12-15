@@ -172,7 +172,7 @@ function initOfferNotice() {
 
   const storageKey = 'pm_offer_notice_ack';
   try {
-    if (localStorage.getItem(storageKey) === '1') {
+    if (sessionStorage.getItem(storageKey) === '1') {
       notice.hidden = true;
       return;
     }
@@ -182,7 +182,7 @@ function initOfferNotice() {
     if (e) e.preventDefault();
     notice.hidden = true;
     try {
-      localStorage.setItem(storageKey, '1');
+      sessionStorage.setItem(storageKey, '1');
     } catch (_) {}
   };
 
