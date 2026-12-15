@@ -16,7 +16,6 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preload" href="assets/fonts/helvetica-neue-400.woff" as="font" type="font/woff" crossorigin>
 
-  <!-- Critical Above-The-Fold Styles (Brandbook: #FAF5F0 / #8C0F33 / #14100A + Helvetica Neue) -->
   <style>
     @font-face {
       font-family: 'Helvetica Neue';
@@ -279,7 +278,6 @@
     }
   </style>
 
-  <!-- Non-blocking full stylesheet -->
   <link rel="preload" href="assets/css/site.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/site.css"></noscript>
 
@@ -287,7 +285,7 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Шапка -->
   <header class="header" id="siteHeader">
     <div class="container header-inner">
       <a href="#hero" class="brand-link" aria-label="Petite Maison — Наверх">
@@ -321,7 +319,7 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Первый экран -->
     <section class="hero" id="hero">
       <div class="container">
         <div class="hero-grid">
@@ -372,7 +370,7 @@
       </div>
     </section>
 
-    <!-- Signature Burgundy Band (Brandbook Core Idea) -->
+    <!-- О студии -->
     <section class="brand-band cv-auto" id="about">
       <div class="container brand-band-grid">
         <div>
@@ -388,7 +386,7 @@
       </div>
     </section>
 
-    <!-- Directions / Atelier List -->
+    <!-- Форматы аренды -->
     <section class="section cv-auto" id="directions">
       <div class="container">
         <div class="eyebrow">Цены и оплата</div>
@@ -441,7 +439,7 @@
       </div>
     </section>
 
-    <!-- Visual Diary & Video Tour -->
+    <!-- Галерея и видео -->
     <section class="section section-warm cv-auto" id="diary">
       <div class="container">
         <div class="diary-head">
@@ -515,7 +513,7 @@
       </div>
     </section>
 
-    <!-- Booking & Socials -->
+    <!-- Запись -->
     <section class="section cv-auto" id="booking">
       <div class="container">
         <div class="booking-box">
@@ -564,7 +562,7 @@
 
     <div class="section-divider"></div>
 
-    <!-- Brest Contacts & Direct Social Links -->
+    <!-- Контакты -->
     <section class="section cv-auto" id="contacts">
       <div class="container contacts-grid">
         <div>
@@ -622,7 +620,7 @@
     </section>
   </main>
 
-  <!-- Signature Burgundy Footer with Legal Requisites & Payment Systems (bePaid) -->
+  <!-- Подвал -->
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
@@ -690,7 +688,7 @@
     </div>
   </footer>
 
-  <!-- Lightbox Dialog (closedby="any") -->
+  <!-- Просмотр фото -->
   <dialog id="lightboxModal" class="pm-dialog pm-lightbox" closedby="any" aria-label="Просмотр фотографии">
     <button type="button" class="lightbox-close" data-dialog-close aria-label="Закрыть просмотр">&#x2715;</button>
     <div class="lightbox-frame">
@@ -699,7 +697,7 @@
     </div>
   </dialog>
 
-  <!-- Non-Modal Offer Notice (bottom-left; leaves bottom-right clear for YCLIENTS widget) -->
+  <!-- Уведомление об оферте -->
   <aside id="offerNotice" class="offer-toast" role="region" aria-labelledby="offerNoticeTitle">
     <button type="button" class="offer-toast-close" id="offerNoticeClose" aria-label="Закрыть уведомление">&#x2715;</button>
     <div class="offer-toast-kicker" id="offerNoticeTitle">Условия бронирования и оферта</div>
@@ -712,6 +710,5 @@
     </div>
   </aside>
 
-  <script type="text/javascript" src="https://w2938950.yclients.ru/widgetJS" charset="UTF-8" defer></script>
 </body>
 </html>

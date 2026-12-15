@@ -1,12 +1,5 @@
-/**
- * Petite Maison (Брест) — Production Static Script
- * Centralized links/contacts (YCLIENTS, Instagram, Phone, Email),
- * sticky header & mobile drawer, lazy video fallback, and Lightbox <dialog>.
- */
-
 'use strict';
 
-/* Обновите реальные контакты и ссылки студии здесь — они применятся по всему сайту */
 const SITE_LINKS = {
   yclients: 'https://w2938950.yclients.ru/',
   instagram: 'https://www.instagram.com/petitemaison_studio?cnvx=bHRkNDQwYjE0aGQ2',
@@ -84,7 +77,6 @@ function initVideoPlayer() {
   const overlay = document.getElementById('videoOverlay');
   if (!video) return;
 
-  // Fallback for browsers without native HTMLMediaElement loading="lazy"
   if (!Object.hasOwn(HTMLMediaElement.prototype, 'loading') && video.getAttribute('loading') === 'lazy') {
     if (video.hasAttribute('poster')) {
       video.dataset.poster = video.getAttribute('poster');
@@ -153,7 +145,6 @@ function initLightbox() {
     btn.addEventListener('click', () => modal.close());
   });
 
-  // Fallback for browsers without closedby="any" (e.g. Safari)
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     modal.addEventListener('click', (event) => {
       if (event.target !== modal) return;
@@ -187,7 +178,8 @@ function initOfferNotice() {
     }
   } catch (_) {}
 
-  const dismiss = () => {
+  const dismiss = (e) => {
+    if (e) e.preventDefault();
     notice.hidden = true;
     try {
       localStorage.setItem(storageKey, '1');
