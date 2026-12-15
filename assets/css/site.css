@@ -124,29 +124,9 @@ html:has(dialog[open]) {
   color: var(--ink);
 }
 
-.direction-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
 .direction-desc {
   font-size: 0.93rem;
   line-height: 1.68;
-  color: var(--ink-2);
-}
-
-.direction-time-badge {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  padding: 6px 12px;
-  background-color: var(--bg-warm);
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--burgundy);
-  border-radius: 3px;
-  font-size: 0.78rem;
-  line-height: 1.45;
   color: var(--ink-2);
 }
 
@@ -917,16 +897,14 @@ dialog.pm-lightbox::backdrop {
   }
 
   .direction-row {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 10px 14px;
+    grid-template-columns: 44px 1fr;
+    gap: 10px 16px;
   }
 
-  .direction-body,
   .direction-desc,
   .direction-action {
     grid-column: 2 / -1;
     align-items: flex-start;
-    min-width: 0;
   }
 
   .rate-tiers {
