@@ -8,7 +8,7 @@
 
 /* Обновите реальные контакты и ссылки студии здесь — они применятся по всему сайту */
 const SITE_LINKS = {
-  yclients: 'https://yclients.com/',
+  yclients: 'https://w2938950.yclients.ru/',
   instagram: 'https://www.instagram.com/petitemaison_studio?cnvx=bHRkNDQwYjE0aGQ2',
   phoneHref: 'tel:+375292099922',
   phoneText: '+375 (29) 209-99-22',
