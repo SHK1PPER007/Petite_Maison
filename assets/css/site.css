@@ -917,6 +917,16 @@ dialog.pm-lightbox::backdrop {
   gap: 8px;
 }
 
+@media (max-width: 560px) {
+  .offer-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 132px;
+    width: auto;
+    padding: 14px 16px;
+  }
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
